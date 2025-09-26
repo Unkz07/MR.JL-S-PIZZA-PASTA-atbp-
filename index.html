@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="pizza.css">
+    <title>MR. JL's Pizza Pasta - Gourmet Food Experience</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f7f7f7;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgb(235, 189, 2);
+            color: rgb(0, 0, 0);
+            padding: 20px 0;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            font-style: salina;
+            margin-bottom: 15px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+            background-color: #fef9f3;
+            position: relative;
+        }
+        
+        .hero img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero h2 {
+            font-size: 2rem;
+            color: #d35400;
+            margin-bottom: 20px;
+        }
+        
+        /* Menu Section */
+        .menu-section {
+            padding: 40px 0;
+        }
+        
+        .menu-category {
+            margin-bottom: 40px;
+        }
+        
+        .category-title {
+            font-size: 1.8rem;
+            color: #d35400;
+            border-bottom: 2px solid #f39c12;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .item-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .item-content {
+            flex: 1;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .item-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+        
+        .item-price {
+            font-size: 1.2rem;
+            color: #d35400;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .item-desc {
+            color: #666;
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        
+        .beverage-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .beverage-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .beverage-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .party-pack {
+            background-color: #fff3cd;
+            border-left: 4px solid #d35400;
+        }
+        
+        .party-pack .item-desc {
+            font-weight: bold;
+            color: #856404;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: #fef9f3;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .contact-section h2 {
+            color: #d35400;
+            margin-bottom: 30px;
+        }
+        
+        .contact-info {
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .contact-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-card h3 {
+            color: #d35400;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .contact-card p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-card a {
+            color: #d35400;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            color: #d35400;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            color: #e67e22;
+        }
+        
+        .map-container {
+            margin-top: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 100%;
+            height: 300px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        .hours {
+            margin-top: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 30px auto 0;
+        }
+        
+        .hours h3 {
+            color: #d35400;
+            margin-bottom: 15px;
+        }
+        
+        .hours-table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        
+        .hours-table td {
+            padding: 8px 15px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        
+        .hours-table td:first-child {
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .category-title {
+                font-size: 1.5rem;
+            }
+            
+            .menu-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+            }
+            
+            .item-image {
+                width: 80px;
+                height: 80px;
+                align-self: center;
+            }
+            
+            .item-header {
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .item-name {
+                font-size: 1.2rem;
+            }
+            
+            .item-price {
+                font-size: 1.1rem;
+            }
+            
+            .beverage-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .beverage-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">MR. JL's Pizza Pasta</div>
+            <div class="tagline">Where friends gather over great pizza</div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <img src="MR JLS.jpg" alt="Delicious Pizza and Pasta Feast" width="400" height="400">
+            <h2>Our Delicious Menu</h2>
+            <p>Prepared daily with fresh, locally-sourced ingredients</p>
+        </div>
+    </section>
+    
+    <section class="menu-section">
+        <div class="container">
+            <!-- Pasta -->
+            <div class="menu-category">
+                <h3 class="category-title">Pasta</h3>
+                
+                <div class="menu-item">
+                    <img src="carbonara-horizontal-mediumSquareAt3X-v2.jpg" alt="Carbonara" class="item-image">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Carbonara</span>
+                            <span class="item-price">₱250</span>
+                        </div>
+                        <p class="item-desc">Creamy pasta with bacon, eggs, and parmesan cheese</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="baked-macaroni-pinoy-style.jpg" alt="Baked Mac" class="item-image">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Baked Mac</span>
+                            <span class="item-price">₱220</span>
+                        </div>
+                        <p class="item-desc">Cheesy baked macaroni with ground beef and creamy sauce</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="Lasagna-Recipe-F5.jpg" alt="Lasagna" class="item-image">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Lasagna</span>
+                            <span class="item-price">₱280</span>
+                        </div>
+                        <p class="item-desc">Layered pasta with meat sauce, ricotta, and mozzarella</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="Pasta-Bolognese-TIMG.jpg" alt="Bolognese" class="item-image">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Bolognese</span>
+                            <span class="item-price">₱240</span>
+                        </div>
+                        <p class="item-desc">Rich meat sauce over al dente spaghetti</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- A.T.B.P. (Appetizers & Wings) -->
+            <div class="menu-category">
+                <h3 class="category-title">A.T.B.P. (Appetizers & Wings)</h3>
+                
+                <div class="menu-item">
+                    <img src="buffalo.jpg" alt="Buffalo Wings" class="item-image">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Buffalo Wings</span>
+                            <span class="item-price">₱180</span>
+                        </div>
+                        <p class="item-desc">Spicy buffalo sauce wings served with ranch dip</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="Honey-Glazed-Chicken-Wings-social.jpg" alt="Honey Glazed Wings" class="item-image">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Honey Glazed Wings</span>
+                            <span class="item-price">₱180</span>
+                        </div>
+                        <p class="item-desc">Sweet and sticky honey-glazed chicken wings</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="SWP-Garlic-Parmesan-Wings-SpendWithPennies-7.jpg" alt="Garlic Parmesan Wings" class="item-image">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Garlic Parmesan Wings</span>
+                            <span class="item-price">₱180</span>
+                        </div>
+                        <p class="item-desc">Garlicky wings coated in parmesan cheese</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="nachos-scaled.jpg" alt="Nachos" class="item-image">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Nachos</span>
+                            <span class="item-price">Price Below</span>
+                        </div>
+                        <p class="item-desc">Special ₱135, Reg Nachos ₱105</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="French-fries-b9e3e0c.jpg" alt="Fries" class="item-image">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">Fries</span>
+                            <span class="item-price">Price Below</span>
+                        </div>
+                        <p class="item-desc">Chee-fy ₱135, Plain ₱70, Cheese ₱75, Sour&Cream ₱75, Barbeque ₱85</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Beverages -->
+            <div class="menu-category">
+                <h3 class="category-title">Beverages</h3>
+                
+                <div class="menu-item">
+                    <img src="sodas.jpg" alt="Bottled Soda" class="item-image">
+                    <div class="item-content">
+                        <div class="item-header">
+                            <span class="item-name">1.5 Liter Bottled Soda</span>
+                            <span class="item-price">₱90</span>
+                        </div>
+                        <p class="item-desc">Refreshing 1.5L bottle of classic soda</p>
+                    </div>
+                </div>
+                
+                <div class="beverage-list">
+                    <div class="beverage-item">
+                        <img src="fruit soda.jpg" alt="Fruit Sodas" class="beverage-image">
+                        <div>
+                            <strong>Fruit Sodas (₱52 each)</strong><br>
+                            Blue Lemonade | Lychee | Blueberry | Strawberry
+                        </div>
+                    </div>
+                    <div class="beverage-item">
+                        <img src="fruit soda.jpg" alt="More Fruit Sodas" class="beverage-image">
+                        <div>
+                            <strong>Fruit Sodas (₱52 each)</strong><br>
+                            Four Season | Wintermelon | Green Apple | Passion Fruit
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Food Meals (Party Packs) -->
+            <div class="menu-category">
+                <h3 class="category-title">BARKADA AMBAGAN</h3>
+                
+                    <div class="menu-item party-pack">
+                    <div class="item-header">
+                        <span class="item-name">A. Pizza Party 3+1</span>
+                        <span class="item-price">₱920</span>
+                    </div>
+                    <p class="item-desc">Includes: 12" Pepperoni, 12" Pizza Burger, 12" Hawaiian</p>
+                </div>
+                
+                <div class="menu-item party-pack">
+                    <div class="item-header">
+                        <span class="item-name">B. Pizza Party 3+1</span>
+                        <span class="item-price">₱1200</span>
+                    </div>
+                    <p class="item-desc">Includes: 16" Pepperoni, 16" Pizza Burger, 16" hawaian </p>
+                    </div>
+                
+                <div class="menu-item party-pack">
+                    <div class="item-header">
+                        <span class="item-name">C. Pizza/Pasta/Wings Combo</span>
+                        <span class="item-price">₱2505</span>
+                    </div>
+                    <p class="item-desc">Includes: 16" Mr. JL's Special, 1 Large Pan of Assorted Flavor Wings, 1 Large Pan of Beefy Lasagna</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="contact-section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            
+            <div class="contact-info">
+                <p><strong>Phone:</strong> 09993343239</p>
+                <p><strong>Email:</strong> lannielabenia@gmail.com </p>
+                <p><strong>Address:</strong> #35 Federico Street, blk. 1 Gordon Heights Olongapo City</p>
+            </div>
+            
+            <div class="hours">
+                <h3>Opening Hours</h3>
+                <table class="hours-table">
+                    <tr>
+                        <td>Monday - Thursday</td>
+                        <td>1:00 PM - 10:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Friday - Saturday</td>
+                        <td>1:00 PM - 10:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Sunday</td>
+                        <td>1:00 PM - 10:00 PM</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 MR. JL's Pizza Pasta. Life's too short for bad pizza.</p>
+        </div>
+    </footer>
+</body>
+</html>

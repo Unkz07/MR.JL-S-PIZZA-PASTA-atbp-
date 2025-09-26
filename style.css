@@ -1,0 +1,114 @@
+/* General Body Enhancements */
+body {
+    font-family: 'Montserrat', sans-serif; /* Example: Using Google Fonts */
+    color: #000000;
+    background-color: #000000; /* Slightly warmer background */
+    background-image: url('data:image/svg+xml;base64,...'); /* Subtle pattern */
+    scroll-behavior: smooth; /* Smooth scrolling */
+}
+
+/* Header Enhancements */
+header {
+    background: linear-gradient(to right, rgb(234, 204, 10), rgb(255, 220, 50)); /* Gradient */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: sticky; /* Sticky header */
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.tagline {
+    font-family: 'Playfair Display', serif; /* Different font for tagline */
+    color: #555;
+}
+
+/* Hero Section Enhancements */
+.hero {
+    position: relative;
+    overflow: hidden; /* For parallax effect */
+}
+
+.hero img {
+    transition: transform 0.3s ease-in-out; /* Smooth transition for hover */
+}
+
+.hero img:hover {
+    transform: scale(1.02); /* Slight zoom on hover */
+}
+
+.hero::before { /* Overlay for text readability */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.3); /* Semi-transparent white overlay */
+    z-index: 1;
+}
+
+.hero h2, .hero p {
+    position: relative;
+    z-index: 2; /* Ensure text is above overlay */
+}
+
+/* Menu Item Card Enhancements */
+.menu-item {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border: 1px solid #f0f0f0;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.item-price {
+    color: #e67e22; /* Slightly darker orange for price */
+}
+
+/* "Price Below" specific styling */
+.menu-item .item-desc:has(+ .item-header .item-price:contains("Price Below")) {
+    font-style: italic;
+    color: #888;
+    font-size: 0.85rem;
+}
+
+/* Beverage List Item Enhancements */
+.beverage-item {
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s ease-in-out;
+}
+
+.beverage-item:hover {
+    background-color: #f0f0f0;
+}
+
+/* Contact Section Enhancements */
+.contact-card {
+    transition: box-shadow 0.2s ease-in-out;
+}
+
+.contact-card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.hours-table tr:nth-child(even) { /* Zebra striping for hours table */
+    background-color: #f8f8f8;
+}
+
+/* Footer Enhancements */
+footer {
+    background-color: #fffcfc; /* Darker footer */
+    padding: 25px 0;
+    border-top: 3px solid rgb(234, 204, 10); /* Accent line */
+}
+
+footer p {
+    color: #bbb;
+    font-size: 0.9rem;
+}
